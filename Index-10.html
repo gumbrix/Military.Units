@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گردان های امپراتوری تی ایکس</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --dark: #080b10;
+    --text: #f1f5f9;
+    --muted: #9ca3af;
+    --panel: #111720;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.9;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,11,16,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    max-width: 1150px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #eab308;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+nav a {
+    color: #cbd5e1;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #eab308;
+}
+
+/* HERO */
+
+.hero {
+    max-width: 1150px;
+    margin: auto;
+    padding: 100px 20px 85px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, rgba(234,179,8,.10), transparent 65%);
+}
+
+.hero-tag {
+    display: inline-block;
+    border: 1px solid rgba(234,179,8,.3);
+    color: #eab308;
+    background: rgba(234,179,8,.07);
+    padding: 5px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 7vw, 58px);
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.hero h1 span {
+    color: #eab308;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: 18px auto 28px;
+    font-size: 14px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 11px 28px;
+    background: #eab308;
+    color: #111;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(234,179,8,.2);
+}
+
+/* ORGANIZATIONS */
+
+.container {
+    max-width: 1150px;
+    padding: 35px 20px 75px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.org-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.org-card {
+    --accent: #fff;
+    --soft: rgba(255,255,255,.07);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.org-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+}
+
+.org-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.air {
+    --accent: #40e5e5;
+    --soft: rgba(64,229,229,.09);
+}
+
+.intel {
+    --accent: #429cff;
+    --soft: rgba(66,156,255,.09);
+}
+
+.ground {
+    --accent: #ff9f43;
+    --soft: rgba(255,159,67,.09);
+}
+
+.motel {
+    --accent: #ff555f;
+    --soft: rgba(255,85,95,.09);
+}
+
+.org-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--soft);
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.org-card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.org-card p {
+    color: #aeb8c6;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.org-label {
+    color: var(--accent);
+    background: var(--soft);
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+/* DETAILS */
+
+.details {
+    margin-top: 55px;
+}
+
+.org-detail {
+    --accent: #fff;
+    --soft: rgba(255,255,255,.07);
+    background: linear-gradient(135deg, var(--soft), transparent 65%), var(--panel);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--accent);
+    border-radius: 15px;
+    padding: 28px;
+    margin-bottom: 22px;
+    scroll-margin-top: 90px;
+}
+
+.org-detail h2 {
+    color: var(--accent);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.org-detail h3 {
+    color: var(--accent);
+    font-size: 15px;
+    margin: 19px 0 5px;
+}
+
+.org-detail p {
+    color: #c4ccd6;
+    font-size: 14px;
+}
+
+.org-detail .emoji {
+    font-size: 23px;
+    margin-left: 8px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer strong {
+    color: #eab308;
+}
+
+@media(max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 70px 18px;
+    }
+
+    .org-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .org-detail {
+        padding: 20px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="navbar">
+        <div class="logo">TX <span>EMPIRE</span></div>
+
+        <nav>
+            <a href="#home">صفحه اصلی</a>
+            <a href="#organizations">گردان ها</a>
+            <a href="#air">نیروی هوایی</a>
+            <a href="#intel">اطلاعاتی</a>
+            <a href="#ground">زمینی</a>
+            <a href="#motel">موتل</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="hero-tag">TX EMPIRE OFFICIAL</div>
+
+    <h1>
+        گردان های <span>امپراتوری TX</span>
+    </h1>
+
+    <p>
+        آشنایی با گردان‌ها و زیرمجموعه‌های امپراتوری تی ایکس؛
+        هر گردان با مسئولیت‌ها، ویژگی‌ها و اهداف اختصاصی خود.
+    </p>
+
+    <a class="hero-btn" href="#organizations">
+        مشاهده گردان‌ها
+    </a>
+</section>
+
+<!-- ORGANIZATION CARDS -->
+
+<main class="container" id="organizations">
+
+    <div class="section-title">
+        <h2>زیرمجموعه‌های امپراتوری</h2>
+        <p>چهار گردان اصلی امپراتوری TX</p>
+    </div>
+
+    <div class="org-grid">
+
+        <a href="#air" class="org-card air">
+            <div class="org-icon">✈</div>
+            <span class="org-label">AIR FORCE</span>
+            <h3>نیروی هوایی</h3>
+            <p>
+                یکی از بزرگ‌ترین زیرمجموعه‌های امپراتوری
+                با تمرکز بر دفاع و توسعه ربات‌ها و ابزارهای مدیریتی.
+              مالک: @nimaherobrine
+            </p>
+        </a>
+
+        <a href="#intel" class="org-card intel">
+            <div class="org-icon">🛰</div>
+            <span class="org-label">INTELLIGENCE</span>
+            <h3>نیروی اطلاعاتی</h3>
+            <p>
+                یکی از زیرمجموعه‌های سایبری TX
+                با تمرکز بر تحلیل اطلاعات و امنیت.
+              مالک: @RealTonyStark
+            </p>
+        </a>
+
+        <a href="#ground" class="org-card ground">
+            <div class="org-icon">👮‍♂️</div>
+            <span class="org-label">GROUND FORCE</span>
+            <h3>نیروی زمینی</h3>
+            <p>
+                یکی از مهم ترین‌زیرمجموعه‌ها با نقش مهم
+                در هماهنگی و پشتیبانی‌از‌سایر زیرمجموعه‌ها.
+              مالک:نامشخص
+            </p>
+        </a>
+
+        <a href="#motel" class="org-card motel">
+            <div class="org-icon">🇨🇳</div>
+            <span class="org-label">MOTEL ASSOCIATION</span>
+            <h3>انجمن موتل</h3>
+            <p>
+                مجموعه‌ای چندمنظوره برای انجام پروژه‌های
+                فنی، امنیتی و ساخت ربات‌های مختلف. مالک:   @S__andy      
+            </p>
+        </a>
+
+    </div>
+
+<!-- DETAILED INTRODUCTIONS -->
+
+    <div class="details">
+
+        <!-- AIR FORCE -->
+
+        <section class="org-detail air" id="air">
+            <h2><span class="emoji">✈</span> نیروی هوایی</h2>
+
+            <h3>توضیحات</h3>
+            <p>
+                نیروی هوایی از بزرگ‌ترین زیرمجموعه‌های
+                امپراتوری تی ایکس است. مسئولیت اصلی آن
+                دفاع از امپراتوری و مدیریت فعالیت‌های
+                دفاعی و همچنین ساخت ربات‌هایی مانند
+                ربات مدیریت گروه، ضداسپم و ابزارهای مدیریتی است.
+            </p>
+
+            <h3>ویژگی‌ها</h3>
+            <p>
+                این سازمان در روایت امپراتوری دارای
+                تجهیزات و سامانه‌های هوایی و راهبردی
+                متنوعی مانند جنگنده و پهپاد است.
+                توسعه ابزارهای مدیریتی و امنیتی نیز
+                از توانمندی‌های آن به شمار می‌رود.
+            </p>
+
+            <h3>هدف</h3>
+            <p>
+                هدف اصلی این زیرمجموعه، دفاع از امپراتوری
+                تی ایکس و حفظ امنیت و اقتدار آن است.
+            </p>
+        </section>
+
+        <!-- INTELLIGENCE -->
+
+        <section class="org-detail intel" id="intel">
+            <h2><span class="emoji">🛰</span> نیروی اطلاعاتی</h2>
+
+            <h3>توضیحات</h3>
+            <p>
+                نیروی اطلاعاتی یکی از بزرگ‌ترین
+                زیرمجموعه‌های سایبری تی ایکس است.
+                این سازمان بر تحلیل اطلاعات عمومی،
+                بررسی فضای گپ‌ها و شناسایی تهدیدات
+                احتمالی علیه امپراتوری تمرکز دارد.
+            </p>
+
+            <h3>ویژگی‌ها</h3>
+            <p>
+                تعداد اعضای فعال، هماهنگی میان افراد
+                و آشنایی اعضا با فعالیت‌های اطلاعاتی
+                و تحلیل داده از ویژگی‌های این زیرمجموعه است.
+            </p>
+
+            <h3>هدف</h3>
+            <p>
+                هدف این سازمان، تحلیل اطلاعات،
+                شناسایی تهدیدات و کمک به حفظ امنیت
+                امپراتوری تی ایکس است.
+            </p>
+        </section>
+
+        <!-- GROUND FORCE -->
+
+        <section class="org-detail ground" id="ground">
+            <h2><span class="emoji">👮‍♂️</span> نیروی زمینی</h2>
+
+            <h3>توضیحات</h3>
+            <p>
+                نیروی زمینی یکی از پرکارترین
+                زیرمجموعه‌های امپراتوری تی ایکس است.
+                این سازمان در هماهنگی اعضا، پشتیبانی
+                از فعالیت‌های گروهی و همکاری با
+                سایر زیرمجموعه‌ها نقش مهمی دارد.
+            </p>
+
+            <h3>ویژگی‌ها</h3>
+            <p>
+                فعال بودن اعضا، قدرت هماهنگی تیمی
+                و آشنایی با ابزارهای مدیریتی و
+                امنیتی از ویژگی‌های این زیرمجموعه است.
+            </p>
+
+            <h3>هدف</h3>
+            <p>
+                هدف این سازمان، کمک به دیگر
+                زیرمجموعه‌های امپراتوری و پشتیبانی
+                از فعالیت‌های جمعی آن‌ها است.
+            </p>
+        </section>
+
+        <!-- MOTEL ASSOCIATION -->
+
+        <section class="org-detail motel" id="motel">
+            <h2><span class="emoji">🇨🇳</span> انجمن موتل</h2>
+
+            <h3>توضیحات</h3>
+            <p>
+                انجمن موتل آچار فرانسه امپراتوری تی ایکس است!
+                یعنی در زمینه‌های مختلف فعالیت می‌کند؛
+                از انجام پروژه‌های امنیتی و سایبری
+                گرفته تا ساخت ربات‌های مختلف برای
+                سرگرمی و کاربردهای گوناگون.
+            </p>
+
+            <h3>ویژگی‌ها</h3>
+            <p>
+                یکپارچگی، هماهنگی و همکاری اعضا
+                در انجام پروژه‌ها از ویژگی‌های اصلی
+                این زیرمجموعه به شمار می‌رود.
+            </p>
+
+            <h3>هدف</h3>
+            <p>
+                هدف این سازمان، کمک به امپراتوری
+                تی ایکس، توسعه پروژه‌های مختلف
+               و ساخت ربات‌های متنوع است.
+            </p>
+        </section>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <p><strong>TX EMPIRE</strong></p>
+    <p>معرفی گردان‌ها و زیرمجموعه‌های امپراتوری تی ایکس</p>
+    <p>© TX EMPIRE - All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
